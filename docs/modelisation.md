@@ -1,34 +1,29 @@
+# Modélisation du projet Helpdesk
 
-1. Objet Ticket
+## 1. Objet Ticket
 
-Le ticket c'est un problème informatique qui est  signalé par un collaborateur
-
-propriétés
-- Identifiant : id
-- Titre : title
-- Description : description
-- Priorité : priority
-- État : status
-- Date de création : createdAt
+### Propriétés
+- id : identifiant du ticket
+- title : titre du problème
+- description : description du problème
+- priority : priorité du ticket
+- status : état du ticket
+- createdAt : date de création
 
 ### Comportements
+- display() : afficher les informations du ticket
+- changeTitle() : modifier le titre
+- changePriority() : modifier la priorité
+- close() : fermer le ticket
 
-- display() : affiche les bonnes informations du ticket
-- changeTitle() : modifie le titre du ticket
-- changePriority() : change la priorité du ticket
-- close() : fermer le ticket.
+## 2. Objet Utilisateur
 
-# 2. Objet Utilisateur
+### Propriétés
+- id : identifiant de l'utilisateur
+- nom : nom de l'utilisateur
+- prenom : prénom de l'utilisateur
+- email : adresse e-mail
 
-L'utilisateur c'est un collaborateur qui a signale un problème
-
-# propriétés
-
-- Identifiant : id
-- Nom : nom
-- Prénom : prenom
-- Adresse e-mail : email
-
-# comportements
- display() : afficher les informations utilisateur
-changeEmail() : modifier adresse e-mail
+### Comportements
+- display() : afficher les informations de l'utilisateur
+- changeEmail() : modifier l'adresse e-mail
