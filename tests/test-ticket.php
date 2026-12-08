@@ -1,22 +1,42 @@
+
 <?php
 
 require_once __DIR__ . '/../src/Ticket.php';
 
-$ticket1 = new Ticket(
+$ticket = new ticket(
     1,
-    "Ordinateur ne démarre plus",
-    "L'ordinateur ne s'allume plus",
-    "haute",
+    "Problème imprimante",
+    "L'imprimante ne fonctionne plus",
+    "normal",
     "ouvert"
 );
 
-$ticket2 = new Ticket(
-    2,
-    "Impossible d'accéder à la messagerie",
-    "La connexion à la messagerie est impossible",
-    "normale",
-    "ouvert"
-);
+echo "TEST 1 : Afficher le ticket" . PHP_EOL;
+$ticket->display();
 
-echo $ticket1->title . PHP_EOL;
-echo $ticket2->title . PHP_EOL;
+echo PHP_EOL . "TEST 2 : Modifier le titre" . PHP_EOL;
+$ticket->changetitle("Imprimante hors service");
+echo $ticket->title . PHP_EOL;
+
+echo PHP_EOL . "TEST 3 : Refuser un titre vide" . PHP_EOL;
+
+try {
+    $ticket->changetitle("");
+} catch (InvalidArgumentException $e) {
+    echo "Erreur : " . $e->getMessage() . PHP_EOL;
+}
+
+echo PHP_EOL . "TEST 4 : Priorité invalide" . PHP_EOL;
+
+try {
+    $ticket->changepriority("urgente++");
+} catch (InvalidArgumentException $e) {
+    echo "Erreur : " . $e->getMessage() . PHP_EOL;
+}
+
+echo PHP_EOL . "TEST 5 : Modifier la priorité" . PHP_EOL;
+
+$ticket->changepriority("critique");
+echo $ticket->priority . PHP_EOL;
+
+
