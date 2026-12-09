@@ -1,33 +1,28 @@
 <?php
 
-class Utilisateur
+abstract class User
 {
     private int $id;
-    private string $nom;
-    private string $prenom;
+    private string $name;
     private string $email;
 
-    public function __construct(int $id, string $nom, string $prenom, string $email)
+    public function __construct(int $id, string $name, string $email)
     {
         $this->id = $id;
-        $this->nom = $nom;
-        $this->prenom = $prenom;
+        $this->name = $name;
         $this->changeEmail($email);
     }
+
+    abstract public function getRole(): string;
 
     public function getId(): int
     {
         return $this->id;
     }
 
-    public function getNom(): string
+    public function getName(): string
     {
-        return $this->nom;
-    }
-
-    public function getPrenom(): string
-    {
-        return $this->prenom;
+        return $this->name;
     }
 
     public function getEmail(): string
@@ -35,12 +30,17 @@ class Utilisateur
         return $this->email;
     }
 
+    public function getDisplayName(): string
+    {
+        return $this->name . " (" . $this->getRole() . ")";
+    }
+
     public function display(): void
     {
         echo "ID : " . $this->id . PHP_EOL;
-        echo "Nom : " . $this->nom . PHP_EOL;
-        echo "Prénom : " . $this->prenom . PHP_EOL;
+        echo "Nom : " . $this->name . PHP_EOL;
         echo "E-mail : " . $this->email . PHP_EOL;
+        echo "Rôle : " . $this->getRole() . PHP_EOL;
     }
 
     public function changeEmail(string $newEmail): void

@@ -1,13 +1,19 @@
 <?php
 
-require_once __DIR__ . '/src/Ticket.php';
+require_once __DIR__ . '/src/Entity/User.php';
+require_once __DIR__ . '/src/Entity/Client.php';
+require_once __DIR__ . '/src/Entity/Comment.php';
+require_once __DIR__ . '/src/Entity/Ticket.php';
+
+$user = new Client(1, "Alice Martin", "alice@example.com");
 
 $ticket1 = new Ticket(
     1,
     "Ordinateur ne démarre plus",
     "L'ordinateur ne s'allume plus.",
     "haute",
-    "ouvert"
+    "ouvert",
+    $user
 );
 
 $ticket2 = new Ticket(
@@ -15,7 +21,8 @@ $ticket2 = new Ticket(
     "Problème de connexion Wi-Fi",
     "La connexion Wi-Fi ne fonctionne plus.",
     "normale",
-    "ouvert"
+    "ouvert",
+    $user
 );
 
 $ticket3 = new Ticket(
@@ -23,7 +30,8 @@ $ticket3 = new Ticket(
     "Accès à la messagerie impossible",
     "Impossible de se connecter à la messagerie.",
     "critique",
-    "ouvert"
+    "ouvert",
+    $user
 );
 
 echo "LISTE DES TICKETS" . PHP_EOL . PHP_EOL;

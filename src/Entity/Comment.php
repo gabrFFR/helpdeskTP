@@ -1,0 +1,27 @@
+<?php
+
+class Comment
+{
+    private User $author;
+    private string $content;
+
+    public function __construct(User $author, string $content)
+    {
+        if (trim($content) === "") {
+            throw new InvalidArgumentException("Le commentaire ne peut pas être vide.");
+        }
+
+        $this->author = $author;
+        $this->content = trim($content);
+    }
+
+    public function getAuthor(): User
+    {
+        return $this->author;
+    }
+
+    public function getContent(): string
+    {
+        return $this->content;
+    }
+}

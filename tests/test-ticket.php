@@ -1,13 +1,19 @@
 <?php
 
-require_once __DIR__ . '/../src/Ticket.php';
+require_once __DIR__ . '/../src/Entity/User.php';
+require_once __DIR__ . '/../src/Entity/Client.php';
+require_once __DIR__ . '/../src/Entity/Comment.php';
+require_once __DIR__ . '/../src/Entity/Ticket.php';
+
+$user = new Client(1, "Alice Martin", "alice@example.com");
 
 $ticket = new Ticket(
     1,
     "Problème imprimante",
     "L'imprimante ne fonctionne plus",
     "normale",
-    "ouvert"
+    "ouvert",
+    $user
 );
 
 echo "TEST 1 : Lecture du titre" . PHP_EOL;
