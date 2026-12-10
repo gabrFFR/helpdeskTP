@@ -1,5 +1,10 @@
 <?php
 
+namespace App\Entities;
+
+use App\Contract\NotifiableInterface;
+use InvalidArgumentException;
+
 class Comment implements NotifiableInterface
 {
     private User $author;
